@@ -1,0 +1,9 @@
+{
+  "name": "liga-desliga-server",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Painel com login para ligar o PC via ESP32",
+  "main": "server.js",
+  "scripts": { "start": "node server.js" },
+  "engines": { "node": ">=20" }
+}
