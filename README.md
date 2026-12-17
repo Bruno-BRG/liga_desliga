@@ -20,7 +20,10 @@ Node 22, sem dependências. Variáveis de ambiente:
 | `SESSION_SECRET` | segredo aleatório (32+ caracteres) para assinar a sessão |
 | `DEVICE_TOKEN` | token que o ESP manda; igual ao `DEVICE_TOKEN` do `segredos.h` |
 
-No Coolify: build pack **Dockerfile**, base directory `/server`, porta `3000`.
+Também podem vir de um arquivo `CHAVE=valor` em `/config/segredos.env` (ou `SECRETS_FILE`).
+
+No Coolify: build pack **Dockerfile**, base directory `/server`, porta `3000`,
+com o diretório do host `/data/liga_desliga` montado em `/config`.
 
 Teste local:
 

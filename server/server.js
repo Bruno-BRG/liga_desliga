@@ -11,7 +11,19 @@
 'use strict';
 const http = require('node:http');
 const crypto = require('node:crypto');
+const fs = require('node:fs');
 const { PAGINA_LOGIN, PAGINA_PAINEL } = require('./paginas');
+
+// Segredos também podem vir de um arquivo CHAVE=valor (ex.: montado do host da VPS).
+// Variáveis de ambiente já definidas têm prioridade.
+const ARQUIVO_SEGREDOS = process.env.SECRETS_FILE || '/config/segredos.env';
+if (fs.existsSync(ARQUIVO_SEGREDOS)) {
+  for (const linha of fs.readFileSync(ARQUIVO_SEGREDOS, 'utf8').split(/\r?\n/)) {
+    const m = linha.match(/^\s*([A-Z_][A-Z0-9_]*)\s*=\s*(.*?)\s*$/);
+    if (m && !process.env[m[1]]) process.env[m[1]] = m[2];
+  }
+  console.log(`Segredos lidos de ${ARQUIVO_SEGREDOS}`);
+}
 
 const PORT = Number(process.env.PORT || 3000);
 const ADMIN_USER = process.env.ADMIN_USER || 'admin';
